@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOWREM - Owl + GSAP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+#bg-primary, #bg-secondary {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+#bg-secondary { z-index: 0; }
+#bg-primary { z-index: 1; }
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(13,110,83,0.8));
+    z-index: 2;
+}
+
+.container {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.owl-carousel {
+    margin-top: auto;
+    padding-bottom: 40px;
+}
+
+.owl-item {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.nav-item {
+    cursor: pointer;
+    text-align: center;
+    opacity: 0.5;
+    transform: scale(0.8);
+    padding: 20px 0;
+    transition: all 0.4s ease;
+}
+
+.nav-item img {
+    width: 140px !important;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 0 auto;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+}
+
+.nav-item span {
+    display: block;
+    margin-top: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.owl-item.center .nav-item {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.owl-item.center .nav-item img {
+    border-color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#hero-content { pointer-events: none; }
+</style>
+</head>
+
+<body>
+
+<section class="hero-section">
+    <div id="bg-secondary"></div>
+    <div id="bg-primary"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container py-5">
+        <div class="row mt-5">
+            <div class="col-lg-6 text-white" id="hero-content">
+                <h1 class="display-3 fw-bold mb-3" id="main-title">Individual Villas</h1>
+                <p class="lead mb-4" id="main-desc">Every milestone deserves space to breathe.</p>
+                <a href="#" class="btn btn-outline-light btn-lg px-5 rounded-pill" id="main-btn" style="pointer-events:auto;">Live Your Legacy</a>
+            </div>
+        </div>
+
+        <div class="owl-carousel owl-theme" id="property-carousel">
+
+            <div class="nav-item"
+                 data-title="Residential Plots"
+                 data-desc="Invest in the foundation of your future prime locations."
+                 data-btn="Explore Plots"
+                 data-bg="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400">
+                <span>Residential Plots</span>
+            </div>
+
+            <div class="nav-item"
+                 data-title="Modern Apartments"
+                 data-desc="Modern vertical living designed for the urban professional."
+                 data-btn="View Apartments"
+                 data-bg="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1600">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=400">
+                <span>Apartments</span>
+            </div>
+
+            <div class="nav-item"
+                 data-title="Individual Villas"
+                 data-desc="A sanctuary that appreciates as your story unfolds generation after generation."
+                 data-btn="Live Your Legacy"
+                 data-bg="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1600">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=400">
+                <span>Individual Villas</span>
+            </div>
+
+            <div class="nav-item"
+                 data-title="Prop Management"
+                 data-desc="Hassle-free ownership. We take care of your property like it's our own."
+                 data-btn="Our Services"
+                 data-bg="https://images.unsplash.com/photo-1454165833767-027ff7702597?q=80&w=1600">
+                <img src="https://images.unsplash.com/photo-1454165833767-027ff7702597?q=80&w=400">
+                <span>Prop Management</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+    const $owl = $('#property-carousel');
+    const bgPrimary = document.getElementById('bg-primary');
+    const bgSecondary = document.getElementById('bg-secondary');
+
+    $owl.owlCarousel({
+        center: true,
+        loop: true,
+        margin: 10,
+        nav: false,
+        dots: false,
+        smartSpeed: 600,
+        responsive: {
+            0: { items: 2 },
+            768: { items: 3 },
+            1200: { items: 5 }
+        }
+    });
+
+    // ✅ Always update based on real centered item
+    function updateContent() {
+
+        const $center = $owl.find('.owl-item.center .nav-item');
+        if (!$center.length) return;
+
+        const data = $center.data();
+
+        // Background crossfade
+        bgSecondary.style.backgroundImage = bgPrimary.style.backgroundImage;
+        gsap.set(bgPrimary, { opacity: 0 });
+        bgPrimary.style.backgroundImage = `url(${data.bg})`;
+
+        gsap.to(bgPrimary, {
+            opacity: 1,
+            duration: 1,
+            ease: "power2.inOut"
+        });
+
+        // Text animation
+        const tl = gsap.timeline();
+        tl.to("#hero-content", { opacity: 0, y: 20, duration: 0.3 })
+          .call(() => {
+              $("#main-title").text(data.title);
+              $("#main-desc").text(data.desc);
+              $("#main-btn").text(data.btn);
+          })
+          .to("#hero-content", { opacity: 1, y: 0, duration: 0.5 });
+    }
+
+    // 🔥 Proper change detection (drag, swipe, nav, click)
+    $owl.on('translated.owl.carousel', function() {
+        updateContent();
+    });
+
+    // ✅ SIMPLE + PERFECT CLICK FLOW
+   $(document).on('click', '.owl-item', function() {
+
+    if ($(this).hasClass('center')) return;
+
+    const carousel = $owl.data('owl.carousel');
+    const clickedIndex = $(this).index();
+    const relativeIndex = carousel.relative(clickedIndex);
+
+    $owl.trigger('to.owl.carousel', [relativeIndex, 600, true]);
+});
+
+
+});
+</script>
+
+
+</body>
+</html>

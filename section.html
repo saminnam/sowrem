@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOWREM Multi-Experience</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0d3d56;
+            --accent: #eaea98;
+            --white: #ffffff;
+        }
+
+        body { margin: 0; overflow-x: hidden; background: var(--primary); font-family: 'Segoe UI', sans-serif; }
+
+        /* General Section Styling */
+        section {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Section 1: Menu */
+        .menu-section { z-index: 5; padding-left: 10%; }
+        .menu-list div {
+            color: var(--accent);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            overflow: hidden;
+        }
+        .menu-list div span { display: inline-block; transform: translateY(100%); }
+
+        /* Section 2: Expanding Portal */
+        .portal-section {
+            position: fixed;
+            top: 0; left: 0;
+            background: var(--white);
+            clip-path: circle(0% at 50% 100%);
+            z-index: 10;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .portal-section.active { pointer-events: auto; }
+        .circle-art {
+            position: absolute; border: 1px solid var(--primary);
+            border-radius: 50%; width: 500px; height: 500px; opacity: 0.2;
+        }
+
+        /* Section 3: Horizontal Gallery */
+        .horizontal-section {
+            background: #082a3b;
+            z-index: 15;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .horizontal-wrapper {
+            display: flex;
+            gap: 50px;
+            padding: 0 100px;
+            will-change: transform;
+        }
+        .card {
+            min-width: 400px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            border: 1px solid rgba(234, 234, 152, 0.2);
+        }
+        .card h3 { color: var(--accent); font-size: 2rem; margin: 0; }
+
+        /* Section 4: Scale Down Reveal */
+        .final-section {
+            background: var(--accent);
+            z-index: 20;
+            justify-content: center;
+            text-align: center;
+        }
+        .final-box {
+            width: 80%;
+            height: 80%;
+            background: var(--primary);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .cookie-banner {
+            position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);
+            background: var(--white); padding: 15px 30px; border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="menu-section">
+        <div class="menu-list">
+            <div><span>Palma I</span></div>
+            <div><span>Palma II</span></div>
+            <div><span>Qairawan</span></div>
+            <div><span>Narjis</span></div>
+        </div>
+    </section>
+
+    <section class="portal-section">
+        <div class="circle-art art-1"></div>
+        <div class="circle-art art-2" style="transform: translateX(-100px)"></div>
+        <div class="inner-content" style="text-align:center;">
+            <h2 style="color: var(--primary); font-size: 4rem;">DISCOVER</h2>
+            <div class="cookie-banner">
+                <span>Refined Living</span>
+                <button style="background:var(--primary); color:white; border:none; padding:8px 15px; border-radius:15px;">EXPLORE</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="horizontal-section">
+        <h2 style="color: var(--accent); margin-left: 100px; margin-bottom: 30px;">Our Portfolio</h2>
+        <div class="horizontal-wrapper">
+            <div class="card"><h3>Architecture</h3></div>
+            <div class="card"><h3>Interior</h3></div>
+            <div class="card"><h3>Landscape</h3></div>
+            <div class="card"><h3>Design</h3></div>
+            <div class="card"><h3>Planning</h3></div>
+        </div>
+    </section>
+
+    <section class="final-section">
+        <div class="final-box">
+            <h1>READY TO BEGIN?</h1>
+            <p>Your journey with SOWREM starts here.</p>
+        </div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. INTRO ANIMATION ---
+        gsap.to(".menu-list span", {
+            y: 0, duration: 1.5, stagger: 0.1, ease: "expo.out"
+        });
+
+        // --- 2. PORTAL REVEAL TIMELINE ---
+        const portalTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".menu-section",
+                start: "top top",
+                end: "+=100%",
+                scrub: 1,
+                pin: true
+            }
+        });
+
+        portalTl.to(".portal-section", {
+            clipPath: "circle(150% at 50% 100%)",
+            onStart: () => document.querySelector('.portal-section').classList.add('active'),
+            onReverseComplete: () => document.querySelector('.portal-section').classList.remove('active')
+        })
+        .from(".circle-art", { scale: 0, opacity: 0, stagger: 0.2 }, "-=0.5")
+        .from(".inner-content h2", { y: 100, opacity: 0 }, "-=0.5");
+
+
+        // --- 3. HORIZONTAL SLIDE TIMELINE ---
+        // We fade the portal out to reveal this
+        gsap.to(".portal-section", {
+            scrollTrigger: {
+                trigger: ".horizontal-section",
+                start: "top bottom",
+                end: "top top",
+                scrub: true
+            },
+            opacity: 0,
+            display: "none"
+        });
+
+        gsap.to(".horizontal-wrapper", {
+            x: "-60%", // Moves the cards horizontally
+            scrollTrigger: {
+                trigger: ".horizontal-section",
+                start: "top top",
+                end: "+=200%",
+                pin: true,
+                scrub: 1
+            }
+        });
+
+        // --- 4. DEPTH SCALE REVEAL ---
+        gsap.from(".final-box", {
+            scale: 2,
+            borderRadius: "0px",
+            scrollTrigger: {
+                trigger: ".final-section",
+                start: "top bottom",
+                end: "top top",
+                scrub: 1
+            }
+        });
+
+    </script>
+</body>
+</html>

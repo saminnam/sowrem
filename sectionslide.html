@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOWREM Cinematic Transition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        body { margin: 0; overflow-x: hidden; background: #0d3d56; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        /* Section 1: Menu */
+        .menu-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 10%;
+            background: #0d3d56;
+        }
+
+        .menu-list div {
+            color: #eaea98;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: bold;
+            line-height: 1.2;
+            overflow: hidden; /* For the text reveal mask */
+        }
+
+        /* Span inside div for the "slide up" effect */
+        .menu-list div span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        /* Section 2: Expanding Section */
+        .expanding-section {
+            position: fixed; /* Important for overlapping */
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100%;
+            background-color: white;
+            clip-path: circle(0% at 50% 100%); /* Start completely hidden at bottom */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* The Line Art Circles inside white section */
+        .bg-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .circle-art {
+            position: absolute;
+            border: 1px solid #0d3d56;
+            border-radius: 50%;
+            width: 600px;
+            height: 600px;
+        }
+        
+        /* Offset circles for the pattern */
+        .circle-art:nth-child(2) { transform: translateX(-150px); }
+        .circle-art:nth-child(3) { transform: translateX(150px); }
+
+        .inner-content {
+            position: relative;
+            z-index: 11;
+            text-align: center;
+        }
+
+        .cookie-banner {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #eee;
+        }
+
+        .cookie-banner button {
+            background: #0d3d56;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="menu-section">
+        <div class="menu-list">
+            <div><span>Palma I</span></div>
+            <div><span>Palma II</span></div>
+            <div><span>Qairawan</span></div>
+            <div><span>Narjis</span></div>
+        </div>
+    </section>
+
+    <section class="expanding-section">
+        <div class="bg-circles">
+            <div class="circle-art"></div>
+            <div class="circle-art"></div>
+            <div class="circle-art"></div>
+        </div>
+        
+        <div class="inner-content">
+            <h1 style="color: #0d3d56; font-size: 3rem;">HECNE</h1>
+            <div class="cookie-banner">
+                <span>This website uses cookies</span>
+                <button>ACCEPT</button>
+            </div>
+        </div>
+    </section>
+        <section class="menu-section">
+        <div class="menu-list">
+            <div><span>Palma I</span></div>
+            <div><span>Palma II</span></div>
+            <div><span>Qairawan</span></div>
+            <div><span>Narjis</span></div>
+        </div>
+    </section>
+
+    <div style="height: 200vh;"></div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Initial Menu Reveal (On Page Load)
+        gsap.to(".menu-list span", {
+            y: 0,
+            duration: 1.2,
+            stagger: 0.1,
+            ease: "power4.out"
+        });
+
+        // 2. The Main Scroll Transition
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".menu-section",
+                start: "top top",
+                end: "+=150%", // Scroll distance
+                scrub: 1.5,
+                pin: true,
+                anticipatePin: 1
+            }
+        });
+
+        tl.to(".expanding-section", {
+            clipPath: "circle(150% at 50% 100%)",
+            ease: "none"
+        })
+        .from(".circle-art", {
+            scale: 0.5,
+            opacity: 0,
+            stagger: 0.1,
+            ease: "power2.out"
+        }, "-=0.5") // Starts slightly before clipPath finishes
+        .from(".inner-content h1", {
+            y: 50,
+            opacity: 0,
+            duration: 1
+        }, "-=0.8");
+
+    </script>
+</body>
+</html>

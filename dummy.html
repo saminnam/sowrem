@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOWREM Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+
+  <style>
+    .services-card-section {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0b7f6d; /* Fallback color */
+    }
+
+    #bg-primary, #bg-secondary {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 1.2s ease-out; /* Subtle zoom effect */
+    }
+
+    /* Combined overlay for better performance */
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(11, 127, 109, 1), rgba(18, 139, 120, 0.8), transparent);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #bg-secondary { z-index: 0; }
+    #bg-primary { z-index: 1; }
+
+    .owl-carousel {
+      margin-top: auto;
+      padding-bottom: 40px;
+      z-index: 3;
+    }
+
+    .nav-service-card {
+      cursor: pointer;
+      text-align: center;
+      opacity: 0.5;
+      transform: scale(0.8);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-service-card img {
+      width: 140px !important;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin: 0 auto;
+      border: 2px solid transparent;
+    }
+
+    .nav-service-card span {
+      display: block;
+      margin-top: 15px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .owl-item.center .nav-service-card {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .owl-item.center .nav-service-card img {
+      border-color: #fff;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    #service-card-content {
+      z-index: 4;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="services-card-section">
+    <div id="bg-secondary"></div>
+    <div id="bg-primary"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="container py-5">
+      <div class="row mt-5">
+        <div class="col-lg-6 text-white" id="service-card-content">
+          <h1 class="display-3 fw-bold mb-3" id="main-title">Residential Plots</h1>
+          <p class="lead mb-4" id="main-desc">At SOWREM, we believe every great story begins with solid ground...</p>
+          <a href="#" class="btn btn-outline-light btn-lg px-5 rounded-pill" id="main-btn">Plant Your Dream</a>
+        </div>
+      </div>
+
+      <div class="owl-carousel owl-theme" id="property-carousel">
+        <div class="nav-service-card" data-title="Residential Plots" data-desc="At SOWREM, we believe every great story begins with solid ground. These aren't just plots; they're the opening chapters of multigenerational wealth." data-btn="Plant Your Dream" data-bg="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80">
+          <span>Residential Plots</span>
+        </div>
+        <div class="nav-service-card" data-title="Apartments" data-desc="SOWREM apartments combine superior build quality with strategic locations across Chennai. Premium materials and modern amenities define every project." data-btn="Build Your Future" data-bg="https://images.unsplash.com/photo-1545324418-f1d3ac1ef730?auto=format&fit=crop&w=1600&q=80">
+          <img src="https://images.unsplash.com/photo-1545324418-f1d3ac1ef730?auto=format&fit=crop&w=400&q=80">
+          <span>Apartments</span>
+        </div>
+        <div class="nav-service-card" data-title="Individual Villas" data-desc="Every milestone deserves space to breathe. SOWREM villas offer independent homes where your family's legacy takes root." data-btn="Live Your Legacy" data-bg="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=400&q=80">
+          <span>Individual Villas</span>
+        </div>
+        <div class="nav-service-card" data-title="Prop Management" data-desc="SOWREM becomes the silent protagonist in your wealth story, handling every plot twist from tenant changes to maintenance." data-btn="Secure your Property" data-bg="https://images.unsplash.com/photo-1454165833767-027ffea9e77b?auto=format&fit=crop&w=1600&q=80">
+          <img src="https://images.unsplash.com/photo-1454165833767-027ffea9e77b?auto=format&fit=crop&w=400&q=80">
+          <span>Prop Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      const $carousel = $('#property-carousel');
+      const $bgPrimary = $('#bg-primary');
+      const $bgSecondary = $('#bg-secondary');
+      let isAnimating = false;
+
+      // Initialize Carousel
+      $carousel.owlCarousel({
+        center: true,
+        loop: true,
+        margin: 20,
+        dots: false,
+        nav: false,
+        smartSpeed: 800,
+        responsive: {
+          0: { items: 2 },
+          768: { items: 3 },
+          1200: { items: 5 }
+        }
+      });
+
+      function updateUI() {
+        // Find the currently centered element
+        const $centerItem = $carousel.find('.owl-item.center .nav-service-card');
+        if (!$centerItem.length) return;
+
+        const data = $centerItem.data();
+        
+        // 1. Background Crossfade Logic
+        const currentBg = $bgPrimary.css('background-image');
+        $bgSecondary.css('background-image', currentBg);
+        
+        gsap.set($bgPrimary, { opacity: 0, scale: 1.1 });
+        $bgPrimary.css('background-image', `url(${data.bg})`);
+
+        gsap.to($bgPrimary, { 
+          opacity: 1, 
+          scale: 1,
+          duration: 1.2, 
+          ease: "power2.out" 
+        });
+
+        // 2. Content Animation (Split into Out/In for smoothness)
+        const tl = gsap.timeline();
+        tl.to("#service-card-content", {
+          opacity: 0,
+          x: -20,
+          duration: 0.3,
+          ease: "power2.in",
+          onComplete: () => {
+            $("#main-title").text(data.title);
+            $("#main-desc").text(data.desc);
+            $("#main-btn").text(data.btn);
+          }
+        });
+        tl.to("#service-card-content", {
+          opacity: 1,
+          x: 0,
+          duration: 0.5,
+          ease: "power2.out"
+        });
+      }
+
+      // Trigger on slide change
+      $carousel.on('changed.owl.carousel', function(event) {
+        // Small timeout ensures the 'center' class has been applied by Owl
+        setTimeout(updateUI, 50);
+      });
+
+      // Better Click Handling
+$(document).on('click', '.nav-service-card', function () {
+  const carouselData = $carousel.data('owl.carousel');
+  const realIndex = $(this).closest('.owl-item').index();
+  const clickedIndex = realIndex - carouselData._clones.length / 2;
+  $carousel.trigger('to.owl.carousel', [clickedIndex, 800, true]);
+});
+
+
+
+      // Initial Call
+      updateUI();
+    });
+  </script>
+</body>
+</html>
